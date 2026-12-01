@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -270,6 +271,11 @@ class VerifyPhoneView extends GetView<AuthController> {
                                     color: ColorConstant.brandColor,
                                     fontWeight: FontWeight.w600,
                                   ),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () => Get.toNamed(
+                                      '/policy',
+                                      arguments: {'policy': 'terms'},
+                                    ),
                                 ),
                               ],
                             ),

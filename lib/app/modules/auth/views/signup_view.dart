@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -618,6 +619,11 @@ class SignupView extends GetView<AuthController> {
                               color: ColorConstant.brandColor,
                               fontWeight: FontWeight.w600,
                             ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => Get.toNamed(
+                                '/policy',
+                                arguments: {'policy': 'terms'},
+                              ),
                           ),
                           const TextSpan(text: ' and '),
                           TextSpan(
@@ -626,6 +632,11 @@ class SignupView extends GetView<AuthController> {
                               color: ColorConstant.brandColor,
                               fontWeight: FontWeight.w600,
                             ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => Get.toNamed(
+                                '/policy',
+                                arguments: {'policy': 'privacy'},
+                              ),
                           ),
                           const TextSpan(text: '.'),
                         ],

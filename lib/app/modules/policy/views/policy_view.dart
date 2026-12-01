@@ -2,12 +2,57 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:quickli_vendor/app/constants/color_constant.dart';
-import 'package:quickli_vendor/app/modules/policy/controllers/policy_controller.dart';
 import 'package:quickli_vendor/app/widgets/text/custom_text.dart';
 import 'package:quickli_vendor/app/widgets/webview/app_web_view.dart';
 
-class PolicyView extends GetView<PolicyController> {
-  const PolicyView({super.key});
+class PolicyView extends StatefulWidget {
+  const PolicyView({super.key, this.initialPolicy});
+
+  final String? initialPolicy;
+
+  @override
+  State<PolicyView> createState() => _PolicyViewState();
+}
+
+class _PolicyViewState extends State<PolicyView> {
+  @override
+  void initState() {
+    super.initState();
+    final args = Get.arguments;
+    final requestedPolicy = widget.initialPolicy ??
+        (args is Map ? args['policy']?.toString() : null);
+    if (requestedPolicy != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _openInitialPolicy(requestedPolicy);
+      });
+    }
+  }
+
+  void _openInitialPolicy(String policy) {
+    switch (policy) {
+      case 'terms':
+        _openPolicyPage(
+          'Terms and Conditions',
+          'https://www.quickliapp.com/terms',
+          _getTermsContent(),
+        );
+        break;
+      case 'privacy':
+        _openPolicyPage(
+          'Data Policy',
+          'https://www.quickliapp.com/privacy-policy',
+          _getPrivacyContent(),
+        );
+        break;
+      case 'refund':
+        _openPolicyPage(
+          'Refund Policy',
+          'https://www.quickliapp.com/refund-policy',
+          _getRefundContent(),
+        );
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

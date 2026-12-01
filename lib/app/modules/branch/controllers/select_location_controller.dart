@@ -14,6 +14,8 @@ class SelectLocationController extends GetxController {
   late double lng;
   final address = ''.obs;
   final city = ''.obs;
+  final state = ''.obs;
+  final country = 'Nigeria'.obs;
   final isLocating = false.obs;
   final isResolvingAddress = false.obs;
   final markers = <Marker>{}.obs;
@@ -29,6 +31,9 @@ class SelectLocationController extends GetxController {
     lng = (args['lng'] as num?)?.toDouble() ?? _defaultLng;
     address.value = args['address']?.toString() ?? '';
     city.value = args['city']?.toString() ?? '';
+    state.value = args['state']?.toString() ?? '';
+    final initialCountry = args['country']?.toString() ?? '';
+    if (initialCountry.isNotEmpty) country.value = initialCountry;
     _updateMarker();
 
     if (args['lat'] == null || args['lng'] == null) {
@@ -124,9 +129,21 @@ class SelectLocationController extends GetxController {
         'town',
         'locality',
       ]);
+      final resolvedState = _firstNonEmpty(source, const [
+        'state',
+        'administrativeArea',
+        'region',
+        'stateOrProvince',
+      ]);
+      final resolvedCountry = _firstNonEmpty(source, const [
+        'country',
+        'countryName',
+      ]);
 
       address.value = resolvedAddress ?? _coordinateLabel();
       if (resolvedCity != null) city.value = resolvedCity;
+      if (resolvedState != null) state.value = resolvedState;
+      if (resolvedCountry != null) country.value = resolvedCountry;
       _updateMarker();
     } catch (_) {
       address.value = _coordinateLabel();
@@ -168,6 +185,8 @@ class SelectLocationController extends GetxController {
       'lng': lng,
       'address': address.value,
       'city': city.value,
+      'state': state.value,
+      'country': country.value,
     });
   }
 

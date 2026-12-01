@@ -33,8 +33,11 @@ class OrderDetailsController extends GetxController {
   String get orderId => order['_id'] ?? order['id'] ?? 'N/A';
   
   // Get order number (human-readable)
-  String get orderNumber =>
-      order['orderNumber'] ?? order['orderCode'] ?? order['code'] ?? orderId;
+  String get orderNumber => order['orderId'] ??
+      order['orderNumber'] ??
+      order['orderCode'] ??
+      order['code'] ??
+      orderId;
 
   // Get order status
   String get status => order['status'] ?? 'unknown';
@@ -92,15 +95,26 @@ class OrderDetailsController extends GetxController {
 
   // Walk-in / pickup orders must not show the delivery-only rider timeline
   bool get isPickupOrder {
-    final deliveryType = (order['deliveryType'] ?? '').toString().toLowerCase();
-    final orderType = (order['orderType'] ?? order['type'] ?? '')
-        .toString()
-        .toLowerCase();
-    return deliveryType == 'walk-in' ||
-        deliveryType == 'pickup' ||
-        orderType == 'walk-in' ||
-        orderType == 'pickup';
+    String normalize(String value) => value
+        .toLowerCase()
+        .trim()
+        .replaceAll(RegExp(r'[\s_]+'), '-');
+
+    final deliveryType = normalize((order['deliveryType'] ?? '').toString());
+    final orderType = normalize(
+      (order['orderType'] ??
+              order['type'] ??
+              order['fulfillmentType'] ??
+              '')
+          .toString(),
+    );
+
+    const pickupTypes = {'walk-in', 'walkin', 'pickup', 'pick-up', 'in-store'};
+    return pickupTypes.contains(deliveryType) ||
+        pickupTypes.contains(orderType);
   }
+
+  bool get canCompletePickup => isPickupOrder && status == 'ready';
 
   // Get order time
   String get orderTime {

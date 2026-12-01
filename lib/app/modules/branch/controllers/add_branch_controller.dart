@@ -25,6 +25,8 @@ class AddBranchController extends GetxController {
   final latitude = RxnDouble();
   final longitude = RxnDouble();
   final city = ''.obs;
+  final state = ''.obs;
+  final country = 'Nigeria'.obs;
   final locationError = ''.obs;
 
   String get businessId => VendorUser.businessId.value;
@@ -45,6 +47,8 @@ class AddBranchController extends GetxController {
       if (addressController.text.trim().isNotEmpty)
         'address': addressController.text.trim(),
       if (city.value.isNotEmpty) 'city': city.value,
+      if (state.value.isNotEmpty) 'state': state.value,
+      if (country.value.isNotEmpty) 'country': country.value,
     });
 
     if (result is! Map) return;
@@ -68,6 +72,16 @@ class AddBranchController extends GetxController {
     final resolvedCity = result['city']?.toString().trim();
     if (resolvedCity != null && resolvedCity.isNotEmpty) {
       city.value = resolvedCity;
+    }
+
+    final resolvedState = result['state']?.toString().trim();
+    if (resolvedState != null && resolvedState.isNotEmpty) {
+      state.value = resolvedState;
+    }
+
+    final resolvedCountry = result['country']?.toString().trim();
+    if (resolvedCountry != null && resolvedCountry.isNotEmpty) {
+      country.value = resolvedCountry;
     }
   }
 
@@ -105,7 +119,8 @@ class AddBranchController extends GetxController {
             'lng': longitude.value,
             'address': address,
             'city': city.value.isNotEmpty ? city.value : 'Lagos',
-            'country': 'Nigeria',
+            'state': state.value,
+            'country': country.value.isNotEmpty ? country.value : 'Nigeria',
           },
         },
       );
